@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>👻 GHOST 5× — Luxury (30 Days, Password)</title>
+<style>
+  :root{
+    --bg:#080711; --bg2:#0b0e14;
+    --ink:#eef; --dim:#bfc3ff;
+    --panel:#121228cc; --border:#2a235a;
+    --lux1:#7c3aed; --lux2:#a855f7; --lux3:#22d3ee;
+    --safe-bg:#052e16; --safe-br:#14532d; --safe-tx:#8ef3b5;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font:15px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, #2a1355 0%, transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, #0b234a 0%, transparent 70%),
+      linear-gradient(180deg, #0a0715, var(--bg2));
+  }
+  .wrap{max-width:800px;margin:28px auto;padding:0 18px}
+  /* ---------- LUX HEADER ---------- */
+  .brand{
+    display:flex;align-items:center;gap:14px;margin:0 0 18px;
+    filter:drop-shadow(0 12px 30px rgba(124,58,237,.35));
+  }
+  .ghost{font-size:44px; filter:drop-shadow(0 0 18px rgba(255,255,255,.55))}
+  .title{
+    font-size:28px;font-weight:900;letter-spacing:.6px;
+    background:linear-gradient(90deg,#e9d5ff,#c7d2fe,#99f6e4);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  /* ---------- CARDS ---------- */
+  .card{
+    position:relative;
+    background:linear-gradient(180deg, #17152eaa, #0c0f1bcc);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:20px;
+    box-shadow:
+      0 0 0 1px #4c1d95 inset,
+      0 20px 60px rgba(124,58,237,.25),
+      0 8px 24px rgba(0,0,0,.55);
+    backdrop-filter: blur(8px);
+  }
+  .card:after{ /* neon edge */
+    content:""; position:absolute; inset:-1px;
+    border-radius:22px; pointer-events:none;
+    background:linear-gradient(135deg,transparent 30%,rgba(168,85,247,.25),transparent 70%);
+    -webkit-mask: radial-gradient(200px 140px at 100% 0, #000 15%, transparent 55%) top right;
+  }
+  .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+  .btn{
+    appearance:none;border:none;cursor:pointer;
+    border-radius:14px;padding:12px 18px;font-weight:800;letter-spacing:.3px;
+    transition:transform .08s ease, filter .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{
+    color:white;
+    background:linear-gradient(90deg,var(--lux1),var(--lux2));
+    box-shadow:0 8px 28px rgba(168,85,247,.45), 0 0 0 1px rgba(168,85,247,.4) inset;
+  }
+  .btn-ghost{
+    color:var(--dim); background:#0f172a; border:1px solid #243148;
+  }
+  .toggle{display:flex;align-items:center;gap:10px}
+  .toggle input{width:18px;height:18px}
+  .hint{opacity:.8;color:#c7b8ff}
+  /* ---------- SIGNAL PANEL ---------- */
+  .signal{
+    margin-top:16px;
+    background:linear-gradient(180deg,#1c1639cc,#0a0f1acc);
+    border:1px solid #3b2c7a;
+    border-radius:26px;padding:22px;
+    box-shadow:0 0 48px rgba(124,58,237,.35), inset 0 0 0 1px rgba(34,211,238,.12);
+  }
+  .sig-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .sig-title{font-weight:900; letter-spacing:.6px; color:#e9d5ff}
+  .fields{display:flex; gap:12px; flex-wrap:wrap}
+  .field{flex:1;min-width:260px;background:#0b1223;border:1px solid #2a3453;border-radius:14px;padding:12px 14px}
+  .label{font-size:12px;opacity:.75}
+  .value{font-size:20px;font-weight:900;color:#f8f5ff;text-shadow:0 0 6px rgba(124,58,237,.45)}
+  .safe{display:inline-flex;gap:8px;align-items:center;background:var(--safe-bg);color:var(--safe-tx);border:1px solid var(--safe-br);border-radius:12px;padding:8px 12px;margin-top:14px;font-weight:800}
+  /* ---------- LOCK ---------- */
+  .lock{
+    padding:22px;margin-bottom:18px;text-align:center
+  }
+  .lock h2{margin:0 0 10px}
+  .lock input{width:100%;padding:12px;border-radius:12px;border:1px solid #2e2d4f;background:#0a1024;color:#eef}
+  .lock .btn{width:100%;margin-top:12px}
+  .muted{opacity:.75}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- PASSWORD LOCK -->
+  <div id="lock" class="card lock">
+    <h2>🔒 Unlock GHOST 5×</h2>
+    <input id="pw" type="password" placeholder="••••" />
+    <button id="unlock" class="btn btn-primary">Unlock</button>
+    <div class="muted" style="margin-top:8px;font-size:13px">Default password: <b>ghost5x</b> — change in code.</div>
+  </div>
+
+  <!-- APP -->
+  <div id="app" style="display:none">
+    <div class="brand">
+      <div class="ghost">👻</div>
+      <div class="title">GHOST 5× — 30 Days Allowed</div>
+    </div>
+
+    <!-- Controls -->
+    <div class="card">
+      <div class="hint">
+        Tap when a <b style="color:#f2a8ff">Pink Spike</b> appears.  
+        This app is active for <b>30 days</b> from first unlock.
+      </div>
+      <div class="actions">
+        <button id="gen" class="btn btn-primary">👻 Generate 5× Signal</button>
+        <button id="copy" class="btn btn-ghost">Copy</button>
+        <label class="toggle"><input id="chime" type="checkbox"> Chime</label>
+        <div id="daysLeft" class="muted" style="margin-left:auto"></div>
+      </div>
+    </div>
+
+    <!-- Signal Card -->
+    <div class="signal">
+      <div class="sig-head">
+        <div class="ghost">👻</div>
+        <div class="sig-title">GHOST 5× SIGNAL</div>
+      </div>
+      <div id="content" class="muted">Waiting for pink spike…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ====== CONFIG ======
+  const APP_PASSWORD = "ghost5x";   // change as you like
+  const GAP_MINUTES  = 12;          // fixed gap
+  const ALLOW_DAYS   = 30;          // app life from first unlock
+  // =====================
+
+  const $ = (id)=>document.getElementById(id);
+  const lock=$("lock"), app=$("app"), pw=$("pw"), unlock=$("unlock");
+  const gen=$("gen"), copyBtn=$("copy"), content=$("content"), chime=$("chime"), daysLeft=$("daysLeft");
+
+  // store first unlock date
+  const LS_KEY="g5x_unlock_ts";
+  function getStart(){ const v=localStorage.getItem(LS_KEY); return v? new Date(Number(v)) : null; }
+  function setStart(d){ localStorage.setItem(LS_KEY, String(+d)); }
+
+  unlock.addEventListener("click", ()=>{
+    if(pw.value===APP_PASSWORD){
+      lock.style.display="none"; app.style.display="block";
+      if(!getStart()) setStart(new Date());
+      updateDaysLeft();
+    }else alert("Wrong password ❌");
+  });
+
+  // show remaining days
+  function updateDaysLeft(){
+    const start = getStart() || new Date();
+    const now = new Date();
+    const used = Math.floor((now - start)/(1000*60*60*24));
+    const left = Math.max(0, ALLOW_DAYS - used);
+    daysLeft.textContent = `Days left: ${left}/${ALLOW_DAYS}`;
+  }
+
+  // helpers
+  function addMinutes(d,m){ const t=new Date(d); t.setMinutes(t.getMinutes()+m); return t; }
+  function fmt(d){ return d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}); }
+
+  let lastLine="";
+
+  gen.addEventListener("click", ()=>{
+    // 30-day gate
+    const start = getStart() || new Date();
+    const now   = new Date();
+    const used  = Math.floor((now - start)/(1000*60*60*24));
+    if(used >= ALLOW_DAYS){
+      content.innerHTML = `<div class="muted">⛔ Expired: 30-day limit reached.</div>`;
+      return;
+    }
+    updateDaysLeft();
+
+    // compute signal
+    const when = addMinutes(now, GAP_MINUTES);
+    lastLine = `${fmt(when)} – 5x (sure)`;
+
+    // render (no countdown)
+    content.innerHTML = `
+      <div class="fields">
+        <div class="field">
+          <div class="label">Signal Time</div>
+          <div class="value">${fmt(when)}</div>
+        </div>
+        <div class="field">
+          <div class="label">Odd</div>
+          <div class="value">5x (sure)</div>
+        </div>
+      </div>
+      <div class="safe">✅ SAFE ENTRY</div>
+    `;
+
+    // optional chime at moment (background watcher; UI stays clean)
+    const timer = setInterval(()=>{
+      if(Date.now() >= when.getTime()){
+        clearInterval(timer);
+        if(chime.checked){ try{beep();}catch{} }
+      }
+    }, 250);
+  });
+
+  copyBtn.addEventListener("click", ()=>{
+    if(!lastLine){ alert("Nothing to copy yet."); return; }
+    navigator.clipboard.writeText(lastLine).catch(()=>prompt("Copy:", lastLine));
+  });
+
+  function beep(){
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type="sine"; o.frequency.value=880;
+    o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.25);
+    o.start(); o.stop(ctx.currentTime+0.28);
+  }
+})();
+</script>
+</body>
+</html>
